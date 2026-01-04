@@ -94,18 +94,21 @@ void ImageViewer::fitToWindow(sf::RenderWindow& window) {
 
     if (bounds.width == 0 || bounds.height == 0) return;
 
-    // Calculate aspect-ratio-safe scaling factors
-    float scaleX = static_cast<float>(winSize.x) / bounds.width;
-    float scaleY = static_cast<float>(winSize.y) / bounds.height;
-    
-    // Use the smaller scale to ensure the image fits entirely within the window
-    float scale = std::min(scaleX, scaleY);
+    // Day 5: Add padding for a cleaner UI
+    float padding = 50.f; 
+    float scaleX = (static_cast<float>(winSize.x) - padding) / bounds.width;
+    float scaleY = (static_cast<float>(winSize.y) - padding) / bounds.height;
 
+    float scale = std::min(scaleX, scaleY);
     sprite.setScale(scale, scale);
 
-    // Center the sprite in the window
+    // Center the sprite
     float posX = (winSize.x - bounds.width * scale) / 2.f;
     float posY = (winSize.y - bounds.height * scale) / 2.f;
-
     sprite.setPosition(posX, posY);
 }
+// IMAGE VIEWER CONTROLS:
+// I  -> Enter Image Viewer
+// ←  -> Previous Image
+// →  -> Next Image
+// B  -> Browser Mode
