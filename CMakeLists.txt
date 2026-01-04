@@ -17,6 +17,8 @@ add_executable(browser
     src/tokenizer/Tokenizer.cpp
     src/dom/DOMBuilder.cpp
     src/renderer/Renderer.cpp
+    src/image_loader/ImageLoader.cpp
+    src/image_viewer/ImageViewer.cpp
 )
 
 # --- 4. Include Directories ---
