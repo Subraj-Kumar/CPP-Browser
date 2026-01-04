@@ -13,23 +13,28 @@
 // Image Viewer Modules
 #include "image_viewer/ImageViewer.hpp"
 
+// Define the two distinct modes of the application
 enum class AppMode { BROWSER, IMAGE_VIEWER };
 
 int main() {
+    // 1. Initialize the SFML Window
     sf::RenderWindow window(sf::VideoMode(900, 600), "C++ Mini Browser & Image Viewer");
     window.setFramerateLimit(60);
 
+    // 2. Load Global Resources
     sf::Font font;
     if (!font.loadFromFile("assets/fonts/font.ttf")) {
-        std::cerr << "[ERROR] Font load failed." << std::endl;
+        std::cerr << "[ERROR] Font load failed. Check assets/fonts/font.ttf" << std::endl;
     }
 
-    // --- Application State ---
+    // 3. Application State Management
     AppMode currentMode = AppMode::BROWSER;
     
     // Browser logic components
-    std::stack<std::string> history;
+    std::stack<std::string> history; // History stack for back-navigation
     std::string currentPage = "assets/sample_pages/index.html";
+    
+    // Lambda to handle the browser's loading pipeline
     auto loadPage = [&](const std::string& path) {
         try {
             std::string html = FileLoader::loadFile(path);
@@ -41,49 +46,49 @@ int main() {
             return errorNode;
         }
     };
+
     auto domTree = loadPage(currentPage);
     Renderer browserRenderer(font);
 
-    // --- NEW: Image Viewer Component ---
+    // Image Viewer Component
     ImageViewer imageViewer;
 
+    // 4. The Unified Event Loop
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 window.close();
 
-            // Handle Mode Switching
+            // GLOBAL KEYBOARD HANDLING
             if (event.type == sf::Event::KeyPressed) {
+                // Switch to Image Viewer Mode
                 if (event.key.code == sf::Keyboard::I) {
                     currentMode = AppMode::IMAGE_VIEWER;
-                    try {
-                        // All loading and scaling logic is now hidden inside the class
-                        imageViewer.loadImage("assets/images/test.jpg", window);
-                        std::cout << "[MODE] Switched to Image Viewer" << std::endl;
-                    } catch (const std::exception& e) {
-                        std::cerr << "[ERROR] " << e.what() << std::endl;
-                    }
+                    imageViewer.loadFromDirectory("assets/images", window);
+                    std::cout << "[MODE] Switched to Image Viewer" << std::endl;
                 }
+                // Switch back to Browser Mode
                 if (event.key.code == sf::Keyboard::B) {
                     currentMode = AppMode::BROWSER;
                     std::cout << "[MODE] Switched to Browser" << std::endl;
                 }
             }
 
-            // Handle Window Resize
+            // WINDOW RESIZE HANDLING
             if (event.type == sf::Event::Resized) {
                 sf::FloatRect visibleArea(0, 0, event.size.width, event.size.height);
                 window.setView(sf::View(visibleArea));
                 
-                // Tell the image viewer to re-calculate scaling
+                // Update Image Viewer scaling if active
                 if (currentMode == AppMode::IMAGE_VIEWER) {
                     imageViewer.onResize(window);
                 }
             }
 
-            // --- Browser Specific Inputs ---
+            // MODE-SPECIFIC INPUT HANDLING
             if (currentMode == AppMode::BROWSER) {
+                // Handle link clicks
                 if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
                     sf::Vector2f mousePos(static_cast<float>(event.mouseButton.x), static_cast<float>(event.mouseButton.y));
                     for (const auto& link : browserRenderer.getLinks()) {
@@ -95,6 +100,7 @@ int main() {
                         }
                     }
                 }
+                // Handle backspace navigation
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::BackSpace) {
                     if (!history.empty()) {
                         currentPage = history.top();
@@ -102,15 +108,26 @@ int main() {
                         domTree = loadPage(currentPage);
                     }
                 }
+            } 
+            else if (currentMode == AppMode::IMAGE_VIEWER) {
+                // Handle arrow key navigation
+                if (event.type == sf::Event::KeyPressed) {
+                    if (event.key.code == sf::Keyboard::Right) {
+                        imageViewer.next(window);
+                    }
+                    else if (event.key.code == sf::Keyboard::Left) {
+                        imageViewer.previous(window);
+                    }
+                }
             }
         }
 
-        // --- RENDERING PHASE ---
+        // 5. THE RENDERING PHASE
         if (currentMode == AppMode::IMAGE_VIEWER) {
-            window.clear(sf::Color(30, 30, 30));
-            imageViewer.render(window); // Clean and simple
+            window.clear(sf::Color(30, 30, 30)); // Dark mode for images
+            imageViewer.render(window);
         } else {
-            window.clear(sf::Color::White);
+            window.clear(sf::Color::White); // Light mode for browser
             browserRenderer.render(window, domTree);
         }
 
