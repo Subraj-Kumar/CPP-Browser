@@ -4,87 +4,119 @@
 #include <memory>
 #include <string>
 
-// Include our custom modules
+// Browser Modules
 #include "file_loader/FileLoader.hpp"
 #include "tokenizer/Tokenizer.hpp"
 #include "dom/DOMBuilder.hpp"
 #include "renderer/Renderer.hpp"
 
+// Image Viewer Module (Day 1)
+#include "image_loader/ImageLoader.hpp"
+
+// Day 0: Define the modes for our application
+enum class AppMode {
+    BROWSER,
+    IMAGE_VIEWER
+};
+
 int main() {
-    // 1. Initialize the SFML Window
-    sf::RenderWindow window(sf::VideoMode(900, 600), "C++ Mini Browser - Final Version");
+    // 1. Initialize Window
+    sf::RenderWindow window(sf::VideoMode(900, 600), "C++ Mini Browser & Image Viewer");
     window.setFramerateLimit(60);
 
-    // 2. Load the Font
+    // 2. Load Resources
     sf::Font font;
-    // Ensure this path matches your assets folder structure
     if (!font.loadFromFile("assets/fonts/font.ttf")) {
-        std::cerr << "[ERROR] Could not load font. Ensure font is in assets/fonts/" << std::endl;
-        // Don't return -1 yet, try a fallback if needed, or just warn.
+        std::cerr << "[ERROR] Font load failed." << std::endl;
     }
 
-    // 3. Browser State & Navigation History
+    // 3. Application State
+    AppMode currentMode = AppMode::BROWSER;
     std::stack<std::string> history;
     std::string currentPage = "assets/sample_pages/index.html";
-
-    // Lambda to handle the full pipeline of loading a new page
+    
+    // 4. Browser Pipeline setup
     auto loadPage = [&](const std::string& path) {
         try {
-            std::cout << "[NAVIGATING] Loading: " << path << std::endl;
             std::string html = FileLoader::loadFile(path);
             auto tokens = Tokenizer::tokenize(html);
             return DOMBuilder::build(tokens);
-        } catch (const std::exception& e) {
-            std::cerr << "[BROWSER ERROR] " << e.what() << std::endl;
-            // Return an "Error Page" DOM node if the file isn't found
+        } catch (...) {
             auto errorNode = std::make_shared<Node>(NodeType::Element, "body");
-            errorNode->children.push_back(std::make_shared<Node>(NodeType::Text, "404 - Page Not Found"));
+            errorNode->children.push_back(std::make_shared<Node>(NodeType::Text, "Error Loading Page"));
             return errorNode;
         }
     };
 
-    // Initial page load
     auto domTree = loadPage(currentPage);
-    Renderer renderer(font);
+    Renderer browserRenderer(font);
 
-    // 4. The Main Event Loop
+    // 5. Image Viewer Setup (Day 1 Testing)
+    sf::Texture currentTexture;
+    sf::Sprite imageSprite;
+    bool imageLoaded = false;
+
+    // --- MAIN LOOP ---
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
-            // Handle Window Close
-            if (event.type == sf::Event::Closed) {
+            if (event.type == sf::Event::Closed)
                 window.close();
-            }
 
-            // Handle Mouse Click (Link Navigation)
-            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
-                sf::Vector2f mousePos(static_cast<float>(event.mouseButton.x), static_cast<float>(event.mouseButton.y));
-                
-                for (const auto& link : renderer.getLinks()) {
-                    if (link.bounds.contains(mousePos)) {
-                        history.push(currentPage); // Store current page in history
-                        currentPage = "assets/sample_pages/" + link.target;
-                        domTree = loadPage(currentPage);
-                        break; 
+            // Toggle Mode (Press 'I' for Image Viewer, 'B' for Browser)
+            if (event.type == sf::Event::KeyPressed) {
+                if (event.key.code == sf::Keyboard::I) {
+                    currentMode = AppMode::IMAGE_VIEWER;
+                    // Try to load a test image when entering mode
+                    try {
+                        currentTexture = ImageLoader::loadTexture("assets/images/test.jpg");
+                        imageSprite.setTexture(currentTexture);
+                        imageLoaded = true;
+                        std::cout << "[MODE] Switched to Image Viewer" << std::endl;
+                    } catch (const std::exception& e) {
+                        std::cerr << e.what() << std::endl;
                     }
+                }
+                if (event.key.code == sf::Keyboard::B) {
+                    currentMode = AppMode::BROWSER;
+                    std::cout << "[MODE] Switched to Browser" << std::endl;
                 }
             }
 
-            // Handle Keyboard (Backspace for Back Navigation)
-            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::BackSpace) {
-                if (!history.empty()) {
-                    currentPage = history.top();
-                    history.pop();
-                    domTree = loadPage(currentPage);
+            // Browser-specific Input Handling
+            if (currentMode == AppMode::BROWSER) {
+                if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+                    sf::Vector2f mousePos(static_cast<float>(event.mouseButton.x), static_cast<float>(event.mouseButton.y));
+                    for (const auto& link : browserRenderer.getLinks()) {
+                        if (link.bounds.contains(mousePos)) {
+                            history.push(currentPage);
+                            currentPage = "assets/sample_pages/" + link.target;
+                            domTree = loadPage(currentPage);
+                            break;
+                        }
+                    }
+                }
+                if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::BackSpace) {
+                    if (!history.empty()) {
+                        currentPage = history.top();
+                        history.pop();
+                        domTree = loadPage(currentPage);
+                    }
                 }
             }
         }
 
-        // 5. The Rendering Phase
-        window.clear(sf::Color::White); // Clean white background
+        // --- RENDERING PHASE ---
+        window.clear(sf::Color::White);
 
-        // The renderer walks the DOM and draws it to the screen
-        renderer.render(window, domTree);
+        if (currentMode == AppMode::BROWSER) {
+            browserRenderer.render(window, domTree);
+        } 
+        else if (currentMode == AppMode::IMAGE_VIEWER) {
+            if (imageLoaded) {
+                window.draw(imageSprite);
+            }
+        }
 
         window.display();
     }

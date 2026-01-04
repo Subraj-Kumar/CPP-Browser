@@ -176,6 +176,30 @@ src/file_loader/FileLoader.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/file_loader/FileLoader.cpp.s
 .PHONY : src/file_loader/FileLoader.cpp.s
 
+src/image_loader/ImageLoader.obj: src/image_loader/ImageLoader.cpp.obj
+.PHONY : src/image_loader/ImageLoader.obj
+
+# target to build an object file
+src/image_loader/ImageLoader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.obj
+.PHONY : src/image_loader/ImageLoader.cpp.obj
+
+src/image_loader/ImageLoader.i: src/image_loader/ImageLoader.cpp.i
+.PHONY : src/image_loader/ImageLoader.i
+
+# target to preprocess a source file
+src/image_loader/ImageLoader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.i
+.PHONY : src/image_loader/ImageLoader.cpp.i
+
+src/image_loader/ImageLoader.s: src/image_loader/ImageLoader.cpp.s
+.PHONY : src/image_loader/ImageLoader.s
+
+# target to generate assembly for a file
+src/image_loader/ImageLoader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.s
+.PHONY : src/image_loader/ImageLoader.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -263,6 +287,9 @@ help:
 	@echo ... src/file_loader/FileLoader.obj
 	@echo ... src/file_loader/FileLoader.i
 	@echo ... src/file_loader/FileLoader.s
+	@echo ... src/image_loader/ImageLoader.obj
+	@echo ... src/image_loader/ImageLoader.i
+	@echo ... src/image_loader/ImageLoader.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

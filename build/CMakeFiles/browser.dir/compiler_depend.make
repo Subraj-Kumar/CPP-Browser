@@ -728,6 +728,7 @@ CMakeFiles/browser.dir/src/renderer/Renderer.cpp.obj: C:/msys64/Subraj/CPP-mini-
   C:/msys64/ucrt64/include/c++/14.2.0/bits/hash_bytes.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/invoke.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/ios_base.h \
+  C:/msys64/ucrt64/include/c++/14.2.0/bits/istream.tcc \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/locale_classes.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/locale_classes.tcc \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/locale_conv.h \
@@ -753,6 +754,7 @@ CMakeFiles/browser.dir/src/renderer/Renderer.cpp.obj: C:/msys64/Subraj/CPP-mini-
   C:/msys64/ucrt64/include/c++/14.2.0/bits/shared_ptr.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/shared_ptr_atomic.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/shared_ptr_base.h \
+  C:/msys64/ucrt64/include/c++/14.2.0/bits/sstream.tcc \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/std_abs.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_algo.h \
   C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_algobase.h \
@@ -806,6 +808,7 @@ CMakeFiles/browser.dir/src/renderer/Renderer.cpp.obj: C:/msys64/Subraj/CPP-mini-
   C:/msys64/ucrt64/include/c++/14.2.0/initializer_list \
   C:/msys64/ucrt64/include/c++/14.2.0/ios \
   C:/msys64/ucrt64/include/c++/14.2.0/iosfwd \
+  C:/msys64/ucrt64/include/c++/14.2.0/istream \
   C:/msys64/ucrt64/include/c++/14.2.0/iterator \
   C:/msys64/ucrt64/include/c++/14.2.0/locale \
   C:/msys64/ucrt64/include/c++/14.2.0/map \
@@ -816,6 +819,7 @@ CMakeFiles/browser.dir/src/renderer/Renderer.cpp.obj: C:/msys64/Subraj/CPP-mini-
   C:/msys64/ucrt64/include/c++/14.2.0/pstl/glue_algorithm_defs.h \
   C:/msys64/ucrt64/include/c++/14.2.0/pstl/glue_memory_defs.h \
   C:/msys64/ucrt64/include/c++/14.2.0/pstl/pstl_config.h \
+  C:/msys64/ucrt64/include/c++/14.2.0/sstream \
   C:/msys64/ucrt64/include/c++/14.2.0/stdexcept \
   C:/msys64/ucrt64/include/c++/14.2.0/stdlib.h \
   C:/msys64/ucrt64/include/c++/14.2.0/streambuf \

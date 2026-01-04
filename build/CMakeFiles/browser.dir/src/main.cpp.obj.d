@@ -268,4 +268,5 @@ CMakeFiles/browser.dir/src/main.cpp.obj: \
  C:/msys64/Subraj/CPP-mini-Browser/include/tokenizer/Token.hpp \
  C:/msys64/Subraj/CPP-mini-Browser/include/dom/DOMBuilder.hpp \
  C:/msys64/Subraj/CPP-mini-Browser/include/dom/Node.hpp \
- C:/msys64/Subraj/CPP-mini-Browser/include/renderer/Renderer.hpp
+ C:/msys64/Subraj/CPP-mini-Browser/include/renderer/Renderer.hpp \
+ C:/msys64/Subraj/CPP-mini-Browser/include/image_loader/ImageLoader.hpp
