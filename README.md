@@ -1,38 +1,155 @@
-# C++ Mini Browser Engine
+# C++ Mini Browser & Image Viewer
 
-A lightweight, custom browser engine built from the ground up in C++17. This project implements the core stages of a modern browser pipeline: loading, tokenization, parsing, and rendering.
+A learning-focused C++ project built to understand how content viewers work internally, including parsing, rendering, event handling, and extensible system design.
 
-## 🚀 Overview
-Rather than using existing browser engines, this project explores the internal mechanics of web browsers. It transforms raw HTML strings into a visual interactive experience using a custom-built rendering pipeline.
+This project started as a minimal browser engine and was later extended with a local image viewer. Both components share the same window, event loop, and rendering pipeline.
 
-## 🛠 Architecture & Pipeline
-The engine follows a linear data flow:
-1. **File Loader**: Reads local HTML resources from the disk.
-2. **Lexical Analysis (Tokenizer)**: Converts raw strings into a stream of Tag and Text tokens.
-3. **Syntax Analysis (DOM Builder)**: Uses a **Stack-based Parser** to transform tokens into a hierarchical Document Object Model (DOM) tree.
-4. **Layout & Paint (Renderer)**: Traverses the DOM tree using **Depth-First Search (DFS)** and draws text to an SFML window using a vertical flow layout.
+---
+
+## Features
+
+### Mini Browser Engine
+- Load and render local HTML files
+- Custom HTML tokenizer
+- DOM tree construction using stack-based parsing
+- Recursive DOM traversal and text rendering
+- Clickable links (`<a>`) with navigation history
+- Keyboard-based back navigation
+
+### Image Viewer Extension
+- Load images from a local directory
+- Supported formats:
+  - PNG
+  - JPG / JPEG
+- Aspect-ratio–preserving scaling
+- Centered rendering with dark background
+- Keyboard navigation:
+  - Right Arrow → Next image
+  - Left Arrow → Previous image
+- Clean separation using an `ImageViewer` module
+
+---
+
+## Project Goals
+
+This project is intentionally minimal and focused on fundamentals rather than completeness.
+
+The main objectives were to gain hands-on experience with:
+- Parsing and tokenization
+- Tree-based data structures (DOM)
+- Rendering pipelines
+- Event-driven programming
+- Resource management in C++
+- Designing extensible systems
+
+This is not a full browser or a full media player.
+
+---
+
+## Architecture Overview
+    Local File (HTML / Image)
+    ↓
+    Loader Module
+    ↓
+    Tokenizer (HTML only)
+    ↓
+    DOM Tree Builder
+    ↓
+    Renderer
+    ↓
+    SFML Window
 
 
+The Image Viewer is implemented as a separate application mode, reusing the same window and event loop.
 
-## 📋 Features
-- **Custom HTML Parser**: Supports `<html>`, `<body>`, `<h1>`, `<p>`, and `<a>`.
-- **Navigation Engine**: Functional `<a>` links and a **Navigation Stack** for back-history (Backspace).
-- **Event Handling**: Coordinate-based "hit-testing" for interactive link elements.
-- **Resource Management**: Dynamic font loading and automated asset deployment via CMake.
+---
+## Project Structure
 
-## 💻 Tech Stack
-- **Language**: C++17 (Smart pointers, STL containers, Lambdas)
-- **Graphics**: SFML (Simple and Fast Multimedia Library)
-- **Build System**: CMake
+    src/
+    ├── file_loader/
+    ├── tokenizer/
+    ├── dom/
+    ├── renderer/
+    ├── image_loader/
+    ├── image_viewer/
+    └── main.cpp
 
-## 🚀 How to Build & Run
-1. Ensure SFML is installed via MSYS2 (`mingw-w64-ucrt-x86_64-sfml`).
-2. Create a build directory: `mkdir build && cd build`
-3. Configure: `cmake ..`
-4. Compile: `mingw32-make`
-5. Run: `./browser.exe`
+    include/
+    ├── file_loader/
+    ├── tokenizer/
+    ├── dom/
+    ├── renderer/
+    ├── image_loader/
+    └── image_viewer/
 
-## 🧠 Key Learnings
-- **Tree Structures**: Managed complex parent-child relationships in the DOM.
-- **Memory Management**: Used `std::shared_ptr` to prevent memory leaks in the recursive tree structure.
-- **Separation of Concerns**: Decoupled the logic (Parser) from the visual representation (Renderer).
+    assets/
+    ├── sample_pages/
+    ├── images/
+    └── fonts/
+---
+
+## Controls
+
+### Browser Mode
+- Mouse Click → Open link
+- Backspace → Go back
+
+### Image Viewer Mode
+- I → Enter image viewer
+- Left Arrow → Previous image
+- Right Arrow → Next image
+- Esc → Exit image viewer
+
+---
+
+## Tech Stack
+
+- Language: C++17
+- Graphics & Input: SFML
+- Build System: CMake
+- Platform: Local desktop application
+
+---
+
+## Limitations
+
+- No CSS support
+- No JavaScript execution
+- Local files only
+- No image editing, zoom, or rotation
+- No video or audio playback
+
+These limitations are intentional to keep the project focused and understandable.
+
+---
+
+## Learning Outcome
+
+Through this project, I learned how:
+- Browsers tokenize and parse HTML
+- Tree structures are used to represent documents
+- Rendering pipelines work at a basic level
+- Input events drive application state
+- A system can be extended cleanly without rewriting existing code
+
+---
+
+## Future Improvements
+
+- Basic word wrapping for text
+- Scroll support
+- Lightweight styling (CSS-like)
+- Image zoom and pan
+- Video playback using a dedicated decoding library
+
+---
+
+## Why This Project?
+
+To better understand systems programming concepts by building small but complete components rather than relying on black-box libraries.
+
+---
+
+## License
+
+This project is for learning and experimentation purposes.
