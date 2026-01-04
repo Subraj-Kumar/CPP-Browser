@@ -200,6 +200,30 @@ src/image_loader/ImageLoader.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.s
 .PHONY : src/image_loader/ImageLoader.cpp.s
 
+src/image_viewer/ImageViewer.obj: src/image_viewer/ImageViewer.cpp.obj
+.PHONY : src/image_viewer/ImageViewer.obj
+
+# target to build an object file
+src/image_viewer/ImageViewer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_viewer/ImageViewer.cpp.obj
+.PHONY : src/image_viewer/ImageViewer.cpp.obj
+
+src/image_viewer/ImageViewer.i: src/image_viewer/ImageViewer.cpp.i
+.PHONY : src/image_viewer/ImageViewer.i
+
+# target to preprocess a source file
+src/image_viewer/ImageViewer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_viewer/ImageViewer.cpp.i
+.PHONY : src/image_viewer/ImageViewer.cpp.i
+
+src/image_viewer/ImageViewer.s: src/image_viewer/ImageViewer.cpp.s
+.PHONY : src/image_viewer/ImageViewer.s
+
+# target to generate assembly for a file
+src/image_viewer/ImageViewer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\browser.dir\build.make CMakeFiles/browser.dir/src/image_viewer/ImageViewer.cpp.s
+.PHONY : src/image_viewer/ImageViewer.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -290,6 +314,9 @@ help:
 	@echo ... src/image_loader/ImageLoader.obj
 	@echo ... src/image_loader/ImageLoader.i
 	@echo ... src/image_loader/ImageLoader.s
+	@echo ... src/image_viewer/ImageViewer.obj
+	@echo ... src/image_viewer/ImageViewer.i
+	@echo ... src/image_viewer/ImageViewer.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

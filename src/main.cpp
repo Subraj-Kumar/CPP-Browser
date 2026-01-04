@@ -3,43 +3,17 @@
 #include <stack>
 #include <memory>
 #include <string>
-#include <algorithm> // for std::min
 
-// Custom Modules
+// Browser & Shared Modules
 #include "file_loader/FileLoader.hpp"
 #include "tokenizer/Tokenizer.hpp"
 #include "dom/DOMBuilder.hpp"
 #include "renderer/Renderer.hpp"
-#include "image_loader/ImageLoader.hpp"
 
-enum class AppMode {
-    BROWSER,
-    IMAGE_VIEWER
-};
+// Image Viewer Modules
+#include "image_viewer/ImageViewer.hpp"
 
-// --- DAY 2: HELPER FUNCTION FOR SCALING ---
-// Centers and scales the sprite to fit the window while keeping aspect ratio
-void fitSpriteToWindow(sf::Sprite& sprite, const sf::RenderWindow& window) {
-    const sf::Vector2u winSize = window.getSize();
-    const sf::FloatRect bounds = sprite.getLocalBounds();
-
-    if (bounds.width == 0 || bounds.height == 0) return;
-
-    // Calculate scale factors for both axes
-    float scaleX = static_cast<float>(winSize.x) / bounds.width;
-    float scaleY = static_cast<float>(winSize.y) / bounds.height;
-
-    // Use the minimum of the two to preserve aspect ratio (Uniform Scaling)
-    float scale = std::min(scaleX, scaleY);
-
-    sprite.setScale(scale, scale);
-
-    // Calculate positions to center the scaled sprite
-    float posX = (static_cast<float>(winSize.x) - bounds.width * scale) / 2.f;
-    float posY = (static_cast<float>(winSize.y) - bounds.height * scale) / 2.f;
-
-    sprite.setPosition(posX, posY);
-}
+enum class AppMode { BROWSER, IMAGE_VIEWER };
 
 int main() {
     sf::RenderWindow window(sf::VideoMode(900, 600), "C++ Mini Browser & Image Viewer");
@@ -50,12 +24,12 @@ int main() {
         std::cerr << "[ERROR] Font load failed." << std::endl;
     }
 
-    // Application State
+    // --- Application State ---
     AppMode currentMode = AppMode::BROWSER;
+    
+    // Browser logic components
     std::stack<std::string> history;
     std::string currentPage = "assets/sample_pages/index.html";
-    
-    // Browser Setup
     auto loadPage = [&](const std::string& path) {
         try {
             std::string html = FileLoader::loadFile(path);
@@ -67,14 +41,11 @@ int main() {
             return errorNode;
         }
     };
-
     auto domTree = loadPage(currentPage);
     Renderer browserRenderer(font);
 
-    // Image Viewer Setup
-    sf::Texture currentTexture;
-    sf::Sprite imageSprite;
-    bool imageLoaded = false;
+    // --- NEW: Image Viewer Component ---
+    ImageViewer imageViewer;
 
     while (window.isOpen()) {
         sf::Event event;
@@ -82,18 +53,13 @@ int main() {
             if (event.type == sf::Event::Closed)
                 window.close();
 
-            // Handle Mode Switching and Image Loading
+            // Handle Mode Switching
             if (event.type == sf::Event::KeyPressed) {
                 if (event.key.code == sf::Keyboard::I) {
                     currentMode = AppMode::IMAGE_VIEWER;
                     try {
-                        currentTexture = ImageLoader::loadTexture("assets/images/test.jpg");
-                        imageSprite.setTexture(currentTexture);
-                        
-                        // DAY 2: Apply scaling immediately on load
-                        fitSpriteToWindow(imageSprite, window);
-                        imageLoaded = true;
-                        
+                        // All loading and scaling logic is now hidden inside the class
+                        imageViewer.loadImage("assets/images/test.jpg", window);
                         std::cout << "[MODE] Switched to Image Viewer" << std::endl;
                     } catch (const std::exception& e) {
                         std::cerr << "[ERROR] " << e.what() << std::endl;
@@ -105,18 +71,18 @@ int main() {
                 }
             }
 
-            // --- DAY 2: HANDLE WINDOW RESIZE ---
+            // Handle Window Resize
             if (event.type == sf::Event::Resized) {
-                // Update the view so coordinates match pixels 1:1
                 sf::FloatRect visibleArea(0, 0, event.size.width, event.size.height);
                 window.setView(sf::View(visibleArea));
-
-                if (currentMode == AppMode::IMAGE_VIEWER && imageLoaded) {
-                    fitSpriteToWindow(imageSprite, window);
+                
+                // Tell the image viewer to re-calculate scaling
+                if (currentMode == AppMode::IMAGE_VIEWER) {
+                    imageViewer.onResize(window);
                 }
             }
 
-            // Browser input handling
+            // --- Browser Specific Inputs ---
             if (currentMode == AppMode::BROWSER) {
                 if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
                     sf::Vector2f mousePos(static_cast<float>(event.mouseButton.x), static_cast<float>(event.mouseButton.y));
@@ -141,12 +107,10 @@ int main() {
 
         // --- RENDERING PHASE ---
         if (currentMode == AppMode::IMAGE_VIEWER) {
-            window.clear(sf::Color(30, 30, 30)); // Dark background for images
-            if (imageLoaded) {
-                window.draw(imageSprite);
-            }
+            window.clear(sf::Color(30, 30, 30));
+            imageViewer.render(window); // Clean and simple
         } else {
-            window.clear(sf::Color::White); // White background for browser
+            window.clear(sf::Color::White);
             browserRenderer.render(window, domTree);
         }
 

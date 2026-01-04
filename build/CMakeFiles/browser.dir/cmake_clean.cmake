@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/browser.dir/src/file_loader/FileLoader.cpp.obj.d"
   "CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.obj"
   "CMakeFiles/browser.dir/src/image_loader/ImageLoader.cpp.obj.d"
+  "CMakeFiles/browser.dir/src/image_viewer/ImageViewer.cpp.obj"
+  "CMakeFiles/browser.dir/src/image_viewer/ImageViewer.cpp.obj.d"
   "CMakeFiles/browser.dir/src/main.cpp.obj"
   "CMakeFiles/browser.dir/src/main.cpp.obj.d"
   "CMakeFiles/browser.dir/src/renderer/Renderer.cpp.obj"
